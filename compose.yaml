@@ -1,0 +1,19 @@
+name: blazeface
+
+services:
+  blazeface:
+    image: blazeface-local:1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    working_dir: /app
+    volumes:
+      - type: bind
+        source: ./datos
+        target: /app/datos
+        read_only: true
+      - type: bind
+        source: ./resultados
+        target: /app/resultados
+    command: ["python", "detectar_imagen.py"]

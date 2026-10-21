@@ -1,0 +1,37 @@
+# Entornos locales (nunca se comparten entre computadores)
+.venv/
+.venv-*/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Resultados reproducibles/generados
+resultados/*
+!resultados/.gitkeep
+
+# Datasets y videos: se descargan o copian localmente
+datos/widerface/
+datos/videos/*
+!datos/videos/.gitkeep
+
+# Variables locales y secretos
+.env
+.env.*
+!.env.example
+
+# Informes y temporales
+*.log
+coverage.xml
+htmlcov/

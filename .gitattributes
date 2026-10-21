@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.tflite binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.mp4 binary
+*.mat binary
