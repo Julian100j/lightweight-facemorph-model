@@ -76,7 +76,8 @@ docker compose run --rm blazeface python benchmark_blazeface.py
 
 ### Evaluar un video
 
-Coloque el video en `datos/videos/` y ejecute:
+Los videos utilizados en las pruebas están incluidos en `datos/videos/`. Para
+evaluar uno de ellos ejecute:
 
 ```bash
 docker compose run --rm blazeface python evaluar_video_blazeface.py \
@@ -91,7 +92,8 @@ carácter de continuación `` ` ``.
 
 ### Evaluar WIDER FACE
 
-El dataset no se versiona. Debe tener esta estructura local:
+El dataset de evaluación está incluido en el repositorio privado con esta
+estructura:
 
 ```text
 datos/
@@ -125,8 +127,9 @@ Compose monta:
 - `resultados/` en `/app/resultados` con permiso de escritura.
 
 Por eso los archivos generados sobreviven cuando termina el contenedor y quedan
-visibles en el computador anfitrión. Git ignora datasets, videos y resultados
-para mantener liviano el repositorio.
+visibles en el computador anfitrión. Este repositorio privado conserva también
+los datasets, videos y resultados existentes para poder reproducir en otro PC
+el estado completo del proyecto.
 
 ## Estructura del repositorio
 
@@ -134,10 +137,10 @@ para mantener liviano el repositorio.
 blazeface/
 ├── datos/
 │   ├── prueba.jpg
-│   ├── videos/                 # archivos locales, ignorados por Git
-│   └── widerface/              # dataset local, ignorado por Git
+│   ├── videos/                 # videos originales de las pruebas
+│   └── widerface/              # dataset de evaluación
 ├── models/                     # modelos TFLite
-├── resultados/                 # salidas generadas, ignoradas por Git
+├── resultados/                 # videos, CSV, resúmenes e imágenes generadas
 ├── Dockerfile
 ├── compose.yaml
 ├── requirements.in             # dependencias directas
@@ -148,9 +151,10 @@ blazeface/
 
 ## Publicación en GitHub
 
-Antes de publicar, confirme que puede redistribuir `datos/prueba.jpg` y los
-modelos de `models/`. WIDER FACE, los videos locales, los resultados y los
-entornos virtuales no se incluyen.
+Antes de añadir colaboradores o cambiar la visibilidad, confirme que puede
+compartir `datos/prueba.jpg`, WIDER FACE, los videos y los modelos de `models/`.
+Los entornos virtuales no se incluyen: Docker y `requirements.txt` reconstruyen
+el entorno portable.
 
 Una vez creado un repositorio vacío en GitHub:
 
@@ -161,8 +165,8 @@ git commit -m "Preparar proyecto BlazeFace reproducible con Docker"
 git push -u origin main
 ```
 
-No ejecute `git add -f` sobre archivos ignorados, porque podría incluir datos o
-resultados pesados accidentalmente.
+No ejecute `git add -f` sobre archivos ignorados, porque podría incluir entornos
+virtuales, secretos o archivos temporales accidentalmente.
 
 ## Solución de problemas
 

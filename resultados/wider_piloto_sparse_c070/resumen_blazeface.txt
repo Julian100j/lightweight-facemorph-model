@@ -1,0 +1,34 @@
+
+PRUEBA PILOTO BLAZEFACE CON WIDER FACE
+--------------------------------------
+Modelo: sparse_c070
+Archivo: models\blaze_face_full_range_sparse.tflite
+Tamaño del modelo: 660.88 KB
+Semilla: 42
+Umbral de confianza: 0.70
+Umbral IoU: 0.50
+
+Imágenes procesadas: 100
+Imágenes con detección: 55
+Imágenes sin detección: 45
+
+Rostros reales: 1095
+Rostros detectados: 82
+Verdaderos positivos: 79
+Falsos positivos: 3
+Falsos negativos: 1016
+
+Precisión: 0.9634
+Recall: 0.0721
+F1: 0.1342
+IoU promedio de coincidencias: 0.6861
+
+Tiempo promedio: 4.865 ms
+Mediana: 4.839 ms
+Tiempo mínimo: 3.911 ms
+Tiempo máximo: 5.930 ms
+Desviación estándar: 0.433 ms
+Percentil 95: 5.644 ms
+FPS teóricos: 205.56
+
+Recortes guardados: 79

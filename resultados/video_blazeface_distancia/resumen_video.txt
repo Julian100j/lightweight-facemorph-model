@@ -1,0 +1,39 @@
+EVALUACIÓN DE BLAZEFACE SOBRE VIDEO
+------------------------------------
+Video de entrada: datos\videos\video-distancia.mp4
+Modelo: models\blaze_face_full_range_sparse.tflite
+Tamaño del modelo: 660.88 KB
+Umbral de confianza: 0.50
+
+INFORMACIÓN DEL VIDEO
+Resolución: 576 x 1024
+FPS original: 29.98
+Frames procesados: 863
+Duración del video: 28.79 s
+
+RESULTADOS DE DETECCIÓN
+Frames con detección: 859
+Frames sin detección: 4
+Porcentaje de frames con detección: 0.9954
+Detecciones totales: 871
+Detecciones promedio por frame: 1.0093
+Confianza promedio de las detecciones: 0.8352
+
+RENDIMIENTO DEL DETECTOR
+Tiempo promedio: 4.068 ms
+Mediana: 4.120 ms
+Tiempo mínimo: 3.535 ms
+Tiempo máximo: 9.675 ms
+Desviación estándar: 0.406 ms
+Percentil 95: 4.656 ms
+FPS teóricos del detector: 245.84
+
+RENDIMIENTO EXTREMO A EXTREMO
+Tiempo total de procesamiento: 7.887 s
+FPS extremo a extremo: 109.42
+Factor de tiempo real: 3.65x
+
+ARCHIVOS GENERADOS
+Video anotado: resultados\video_blazeface_distancia\video_detectado.mp4
+CSV por frame: resultados\video_blazeface_distancia\resultados_por_frame.csv
+Resumen: resultados\video_blazeface_distancia\resumen_video.txt

@@ -1,0 +1,39 @@
+EVALUACIÓN DE BLAZEFACE SOBRE VIDEO
+------------------------------------
+Video de entrada: /app/datos/videos/video-real.mp4
+Modelo: /app/models/blaze_face_full_range_sparse.tflite
+Tamaño del modelo: 660.88 KB
+Umbral de confianza: 0.50
+
+INFORMACIÓN DEL VIDEO
+Resolución: 576 x 1024
+FPS original: 30.00
+Frames procesados: 289
+Duración del video: 9.63 s
+
+RESULTADOS DE DETECCIÓN
+Frames con detección: 289
+Frames sin detección: 0
+Porcentaje de frames con detección: 1.0000
+Detecciones totales: 289
+Detecciones promedio por frame: 1.0000
+Confianza promedio de las detecciones: 0.8944
+
+RENDIMIENTO DEL DETECTOR
+Tiempo promedio: 4.138 ms
+Mediana: 3.938 ms
+Tiempo mínimo: 3.645 ms
+Tiempo máximo: 11.635 ms
+Desviación estándar: 0.634 ms
+Percentil 95: 5.164 ms
+FPS teóricos del detector: 241.69
+
+RENDIMIENTO EXTREMO A EXTREMO
+Tiempo total de procesamiento: 3.650 s
+FPS extremo a extremo: 79.17
+Factor de tiempo real: 2.64x
+
+ARCHIVOS GENERADOS
+Video anotado: /app/resultados/video_blazeface_verificacion_docker/video_detectado.mp4
+CSV por frame: /app/resultados/video_blazeface_verificacion_docker/resultados_por_frame.csv
+Resumen: /app/resultados/video_blazeface_verificacion_docker/resumen_video.txt
