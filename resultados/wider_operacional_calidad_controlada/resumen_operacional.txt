@@ -1,0 +1,83 @@
+EVALUACION OPERACIONAL DE BLAZEFACE EN WIDER FACE
+--------------------------------------------------
+Modelo: models\blaze_face_full_range_sparse.tflite
+Tamano del modelo: 660.88 KB
+Confianza: 0.50
+Supresion: 0.30
+IoU minimo: 0.50
+Semilla: 42
+
+PROTOCOLO DE SELECCION
+Pequeno (ignorado): raiz(area) < 32 px
+Mediano (objetivo): 32 <= raiz(area) < 96 px
+Grande/cercano (objetivo): raiz(area) >= 96 px
+Filtro de calidad activado: SI
+Con filtro: se ignoran blur fuerte (2), oclusion fuerte (2) y pose atipica (1).
+Una prediccion sobre un rostro pequeno se ignora y no es falso positivo.
+
+Imagenes totales de WIDER val: 3226
+Imagenes candidatas con rostro mediano/grande: 2514
+Imagenes evaluadas: 2514
+Imagenes faltantes/no legibles: 0
+Imagenes con alguna deteccion: 2137
+Rostros validos originales pequenos: 28179
+Rostros validos originales medianos: 8606
+Rostros validos originales grandes: 2327
+Rostros mediano/grande no aptos por calidad: 2948
+  Con blur fuerte: 1330
+  Con oclusion fuerte: 1342
+  Con pose atipica: 820
+Nota: un rostro puede aparecer en mas de un motivo de exclusion.
+
+METRICAS
+Ambito: mediano
+  Rostros reales: 5993
+  Predicciones emitidas: 4471
+  Verdaderos positivos: 2022
+  Falsos positivos: 676
+  Falsos negativos: 3971
+  Predicciones ignoradas: 1773
+  Precision: 0.7494
+  Recall: 0.3374
+  F1: 0.4653
+  IoU promedio: 0.6707
+
+Ambito: grande
+  Rostros reales: 1992
+  Predicciones emitidas: 4471
+  Verdaderos positivos: 1632
+  Falsos positivos: 676
+  Falsos negativos: 360
+  Predicciones ignoradas: 2163
+  Precision: 0.7071
+  Recall: 0.8193
+  F1: 0.7591
+  IoU promedio: 0.6895
+
+Ambito: mediano_grande
+  Rostros reales: 7985
+  Predicciones emitidas: 4471
+  Verdaderos positivos: 3654
+  Falsos positivos: 676
+  Falsos negativos: 4331
+  Predicciones ignoradas: 141
+  Precision: 0.8439
+  Recall: 0.4576
+  F1: 0.5934
+  IoU promedio: 0.6791
+
+RENDIMIENTO
+Tiempo promedio: 5.394 ms
+Mediana: 5.153 ms
+Tiempo minimo: 3.681 ms
+Tiempo maximo: 10.320 ms
+Desviacion estandar: 1.035 ms
+Percentil 95: 6.933 ms
+FPS teoricos del detector: 185.38
+
+ARCHIVOS
+Manifest: resultados\wider_operacional_calidad_controlada\manifest_imagenes.csv
+Por imagen: resultados\wider_operacional_calidad_controlada\resultados_por_imagen.csv
+Por rostro: resultados\wider_operacional_calidad_controlada\resultados_por_rostro.csv
+Resumen CSV: resultados\wider_operacional_calidad_controlada\resumen_metricas.csv
+Ejemplos anotados: resultados\wider_operacional_calidad_controlada\imagenes_anotadas

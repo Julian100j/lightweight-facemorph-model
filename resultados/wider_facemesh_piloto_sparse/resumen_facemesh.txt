@@ -1,0 +1,111 @@
+EVALUACION DE MEDIAPIPE FACE MESH EN WIDER FACE
+------------------------------------------------
+Modelo BlazeFace: models\blaze_face_full_range_sparse.tflite
+Modelo Face Mesh: models\face_landmarker.task
+Semilla: 42
+Imagenes evaluadas: 100
+Imagenes faltantes: 0
+Filtro de calidad: NO
+Solo grandes: NO
+Confianza BlazeFace: 0.50
+Confianza Face Mesh: 0.50
+IoU minimo: 0.50
+Margen facial: 20.00%
+Landmarks utilizados: 468
+
+PROTOCOLO
+Pequeno: raiz(area) < 32 px, ignorado.
+Mediano: 32 <= raiz(area) < 96 px.
+Grande: raiz(area) >= 96 px.
+Face Mesh aislado usa la caja real de WIDER FACE.
+Pipeline integrado usa la caja predicha por BlazeFace si es TP.
+
+BLAZEFACE EN EL SUBCONJUNTO
+Rostros reales objetivo: 347
+Verdaderos positivos: 124
+Falsos positivos: 25
+Falsos negativos: 223
+Precision: 0.8322
+Recall: 0.3573
+F1: 0.5000
+IoU promedio: 0.6750
+
+FACE MESH POR TAMANO
+Ambito: mediano
+  Rostros reales: 253
+  Detectados por BlazeFace: 57
+  Recall de BlazeFace: 0.2253
+  Malla aislada exitosa: 160
+  Tasa de malla aislada: 0.6324
+  Cuatro regiones aisladas: 160
+  Tasa de cuatro regiones aisladas: 0.6324
+  Malla integrada exitosa: 50
+  Exito Face Mesh condicionado a BlazeFace: 0.8772
+  Cobertura extremo a extremo: 0.1976
+  Cuatro regiones integradas: 50
+
+Ambito: grande
+  Rostros reales: 94
+  Detectados por BlazeFace: 67
+  Recall de BlazeFace: 0.7128
+  Malla aislada exitosa: 72
+  Tasa de malla aislada: 0.7660
+  Cuatro regiones aisladas: 72
+  Tasa de cuatro regiones aisladas: 0.7660
+  Malla integrada exitosa: 63
+  Exito Face Mesh condicionado a BlazeFace: 0.9403
+  Cobertura extremo a extremo: 0.6702
+  Cuatro regiones integradas: 63
+
+Ambito: mediano_grande
+  Rostros reales: 347
+  Detectados por BlazeFace: 124
+  Recall de BlazeFace: 0.3573
+  Malla aislada exitosa: 232
+  Tasa de malla aislada: 0.6686
+  Cuatro regiones aisladas: 232
+  Tasa de cuatro regiones aisladas: 0.6686
+  Malla integrada exitosa: 113
+  Exito Face Mesh condicionado a BlazeFace: 0.9113
+  Cobertura extremo a extremo: 0.3256
+  Cuatro regiones integradas: 113
+
+RENDIMIENTO DESPUES DEL CALENTAMIENTO
+BlazeFace por imagen
+  Promedio: 5.118 ms
+  Mediana: 5.037 ms
+  Minimo: 3.875 ms
+  Maximo: 7.755 ms
+  Desviacion estandar: 0.647 ms
+  Percentil 95: 6.189 ms
+
+Face Mesh aislado por rostro
+  Promedio: 7.527 ms
+  Mediana: 8.127 ms
+  Minimo: 1.375 ms
+  Maximo: 13.580 ms
+  Desviacion estandar: 2.407 ms
+  Percentil 95: 10.259 ms
+
+Face Mesh integrado por rostro detectado
+  Promedio: 8.205 ms
+  Mediana: 8.251 ms
+  Minimo: 1.726 ms
+  Maximo: 11.891 ms
+  Desviacion estandar: 1.463 ms
+  Percentil 95: 10.255 ms
+
+Pipeline por imagen
+  Promedio: 15.292 ms
+  Mediana: 13.373 ms
+  Minimo: 4.110 ms
+  Maximo: 64.315 ms
+  Desviacion estandar: 10.260 ms
+  Percentil 95: 33.367 ms
+
+FPS teoricos del pipeline: 65.39
+
+ARCHIVOS GENERADOS
+CSV por rostro: resultados\wider_facemesh_piloto_sparse\resultados_por_rostro.csv
+Imagenes anotadas: resultados\wider_facemesh_piloto_sparse\imagenes_anotadas
+Recortes de ejemplos: resultados\wider_facemesh_piloto_sparse\recortes_ejemplos

@@ -1,0 +1,61 @@
+EVALUACION OPERACIONAL DE BLAZEFACE EN WIDER FACE
+--------------------------------------------------
+Modelo: models\blaze_face_full_range_sparse.tflite
+Tamano del modelo: 660.88 KB
+Confianza: 0.50
+Supresion: 0.30
+IoU minimo: 0.50
+Semilla: 42
+
+PROTOCOLO DE SELECCION
+Pequeno (ignorado): raiz(area) < 32 px
+Mediano (objetivo): 32 <= raiz(area) < 96 px
+Grande/cercano (objetivo): raiz(area) >= 96 px
+Evaluacion exclusiva de rostros grandes: SI
+En modo solo-grandes, los rostros pequenos y medianos se ignoran.
+Filtro de calidad activado: SI
+Con filtro: se ignoran blur fuerte (2), oclusion fuerte (2) y pose atipica (1).
+Una prediccion sobre un rostro pequeno se ignora y no es falso positivo.
+
+Imagenes totales de WIDER val: 3226
+Imagenes candidatas con rostro grande: 1380
+Imagenes evaluadas: 1380
+Imagenes faltantes/no legibles: 0
+Imagenes con alguna deteccion: 1307
+Rostros validos originales pequenos: 28179
+Rostros validos originales medianos: 8606
+Rostros validos originales grandes: 2327
+Rostros mediano/grande no aptos por calidad: 2948
+  Con blur fuerte: 1330
+  Con oclusion fuerte: 1342
+  Con pose atipica: 820
+Nota: un rostro puede aparecer en mas de un motivo de exclusion.
+
+METRICAS
+Ambito: grande
+  Rostros reales: 1992
+  Predicciones emitidas: 2178
+  Verdaderos positivos: 1632
+  Falsos positivos: 167
+  Falsos negativos: 360
+  Predicciones ignoradas: 379
+  Precision: 0.9072
+  Recall: 0.8193
+  F1: 0.8610
+  IoU promedio: 0.6895
+
+RENDIMIENTO
+Tiempo promedio: 4.302 ms
+Mediana: 4.332 ms
+Tiempo minimo: 3.656 ms
+Tiempo maximo: 6.475 ms
+Desviacion estandar: 0.297 ms
+Percentil 95: 4.759 ms
+FPS teoricos del detector: 232.45
+
+ARCHIVOS
+Manifest: resultados\wider_operacional_solo_grandes_calidad\manifest_imagenes.csv
+Por imagen: resultados\wider_operacional_solo_grandes_calidad\resultados_por_imagen.csv
+Por rostro: resultados\wider_operacional_solo_grandes_calidad\resultados_por_rostro.csv
+Resumen CSV: resultados\wider_operacional_solo_grandes_calidad\resumen_metricas.csv
+Ejemplos anotados: resultados\wider_operacional_solo_grandes_calidad\imagenes_anotadas

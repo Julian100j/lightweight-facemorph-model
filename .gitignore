@@ -1,4 +1,4 @@
-# Entornos locales (nunca se comparten entre computadores)
+# Entornos locales
 .venv/
 .venv-*/
 venv/
@@ -26,3 +26,13 @@ Thumbs.db
 *.log
 coverage.xml
 htmlcov/
+
+# Recortes masivos regenerables
+resultados/**/recortes_morfologicos/
+resultados/**/recortes_ejemplos/
+
+# Ensayos intermedios de video; se conservan solo los resultados finales
+resultados/video_pipeline_normal/
+resultados/video_pipeline_distancia/
+resultados/video_pipeline_normal_c030_m030/
+resultados/video_pipeline_distancia_c030_m030/

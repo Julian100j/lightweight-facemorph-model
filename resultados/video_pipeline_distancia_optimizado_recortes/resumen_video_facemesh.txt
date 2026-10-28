@@ -1,0 +1,71 @@
+EVALUACION DE BLAZEFACE + MEDIAPIPE FACE MESH EN VIDEO
+-------------------------------------------------------
+Video: C:\Users\Home\Desktop\blazeface\datos\videos\video-distancia.mp4
+Modelo BlazeFace: C:\Users\Home\Desktop\blazeface\models\blaze_face_full_range_sparse.tflite
+Modelo Face Mesh: C:\Users\Home\Desktop\blazeface\models\face_landmarker.task
+Confianza BlazeFace: 0.50
+Confianza Face Mesh: 0.30
+Margen facial: 30.00%
+Landmarks utilizados: 468
+
+INFORMACION DEL VIDEO
+Resolucion: 576 x 1024
+FPS original: 29.98
+Frames procesados: 863
+Duracion: 28.79 s
+
+RESULTADOS
+Frames con BlazeFace: 859
+Frames sin BlazeFace: 4
+Tasa de deteccion BlazeFace: 0.9954
+Detecciones totales: 871
+Confianza promedio BlazeFace: 0.8393
+Frames con Face Mesh: 783
+Frames sin Face Mesh: 80
+Exito Face Mesh condicionado a BlazeFace: 0.9115
+Cobertura completa del pipeline: 0.9073
+Frames con cuatro regiones: 783
+Cuatro regiones condicionadas a malla: 1.0000
+Conjuntos de recortes guardados: 81
+
+RACHAS DE FALLO
+Mayor racha sin BlazeFace: 2 frames
+Desde frame: 546 hasta: 547
+Mayor racha sin Face Mesh: 27 frames
+Desde frame: 540 hasta: 566
+
+RENDIMIENTO DESPUES DE 5 MEDICIONES DE CALENTAMIENTO
+BlazeFace
+  Promedio: 4.847 ms
+  Mediana: 4.712 ms
+  Minimo: 3.790 ms
+  Maximo: 8.699 ms
+  Desviacion estandar: 0.687 ms
+  Percentil 95: 6.089 ms
+
+Face Mesh
+  Promedio: 7.214 ms
+  Mediana: 6.862 ms
+  Minimo: 4.677 ms
+  Maximo: 13.213 ms
+  Desviacion estandar: 1.152 ms
+  Percentil 95: 9.476 ms
+
+Pipeline
+  Promedio: 12.028 ms
+  Mediana: 11.578 ms
+  Minimo: 4.617 ms
+  Maximo: 18.554 ms
+  Desviacion estandar: 1.692 ms
+  Percentil 95: 15.241 ms
+
+FPS teoricos del pipeline: 83.14
+Tiempo total de procesamiento: 17.628 s
+FPS extremo a extremo: 48.96
+Factor de tiempo real: 1.63x
+
+ARCHIVOS GENERADOS
+Video anotado: C:\Users\Home\Desktop\blazeface\resultados\video_pipeline_distancia_optimizado_recortes\video_blazeface_facemesh.mp4
+CSV por frame: C:\Users\Home\Desktop\blazeface\resultados\video_pipeline_distancia_optimizado_recortes\resultados_por_frame.csv
+Resumen: C:\Users\Home\Desktop\blazeface\resultados\video_pipeline_distancia_optimizado_recortes\resumen_video_facemesh.txt
+Recortes morfologicos: C:\Users\Home\Desktop\blazeface\resultados\video_pipeline_distancia_optimizado_recortes\recortes_morfologicos

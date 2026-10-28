@@ -1,0 +1,76 @@
+EVALUACION OPERACIONAL DE BLAZEFACE EN WIDER FACE
+--------------------------------------------------
+Modelo: models\blaze_face_full_range_sparse.tflite
+Tamano del modelo: 660.88 KB
+Confianza: 0.50
+Supresion: 0.30
+IoU minimo: 0.50
+Semilla: 42
+
+PROTOCOLO DE SELECCION
+Pequeno (ignorado): raiz(area) < 32 px
+Mediano (objetivo): 32 <= raiz(area) < 96 px
+Grande/cercano (objetivo): raiz(area) >= 96 px
+Una prediccion sobre un rostro pequeno se ignora y no es falso positivo.
+
+Imagenes totales de WIDER val: 3226
+Imagenes candidatas con rostro mediano/grande: 2905
+Imagenes evaluadas: 2905
+Imagenes faltantes/no legibles: 0
+Imagenes con alguna deteccion: 2303
+Rostros validos originales pequenos: 28179
+Rostros validos originales medianos: 8606
+Rostros validos originales grandes: 2327
+
+METRICAS
+Ambito: mediano
+  Rostros reales: 8606
+  Predicciones emitidas: 4692
+  Verdaderos positivos: 2178
+  Falsos positivos: 792
+  Falsos negativos: 6428
+  Predicciones ignoradas: 1722
+  Precision: 0.7333
+  Recall: 0.2531
+  F1: 0.3763
+  IoU promedio: 0.6685
+
+Ambito: grande
+  Rostros reales: 2327
+  Predicciones emitidas: 4692
+  Verdaderos positivos: 1719
+  Falsos positivos: 792
+  Falsos negativos: 608
+  Predicciones ignoradas: 2181
+  Precision: 0.6846
+  Recall: 0.7387
+  F1: 0.7106
+  IoU promedio: 0.6879
+
+Ambito: mediano_grande
+  Rostros reales: 10933
+  Predicciones emitidas: 4692
+  Verdaderos positivos: 3897
+  Falsos positivos: 792
+  Falsos negativos: 7036
+  Predicciones ignoradas: 3
+  Precision: 0.8311
+  Recall: 0.3564
+  F1: 0.4989
+  IoU promedio: 0.6771
+
+RENDIMIENTO
+Tiempo promedio: 4.218 ms
+Mediana: 4.214 ms
+Tiempo minimo: 3.470 ms
+Tiempo maximo: 16.241 ms
+Desviacion estandar: 0.394 ms
+Percentil 95: 4.770 ms
+FPS teoricos del detector: 237.09
+
+ARCHIVOS
+Manifest: resultados\wider_operacional_mediano_grande\manifest_imagenes.csv
+Por imagen: resultados\wider_operacional_mediano_grande\resultados_por_imagen.csv
+Por rostro: resultados\wider_operacional_mediano_grande\resultados_por_rostro.csv
+Resumen CSV: resultados\wider_operacional_mediano_grande\resumen_metricas.csv
+Ejemplos anotados: resultados\wider_operacional_mediano_grande\imagenes_anotadas
