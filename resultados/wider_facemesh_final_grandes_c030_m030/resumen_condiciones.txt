@@ -1,0 +1,94 @@
+ANALISIS DE FACE MESH POR CONDICIONES VISUALES
+------------------------------------------------
+Los grupos de blur, oclusion y pose se solapan entre si.
+No se excluyo ningun caso del resultado global.
+
+global - todos
+  Rostros: 1619
+  Recall BlazeFace: 0.7301
+  Malla aislada: 0.8011
+  Exito Face Mesh condicionado: 0.9433
+  Cobertura E2E: 0.6887
+  Cuatro regiones: 1115
+
+blur - sin_blur
+  Rostros: 1371
+  Recall BlazeFace: 0.7724
+  Malla aislada: 0.8417
+  Exito Face Mesh condicionado: 0.9500
+  Cobertura E2E: 0.7338
+  Cuatro regiones: 1006
+
+blur - blur_moderado
+  Rostros: 235
+  Recall BlazeFace: 0.5149
+  Malla aislada: 0.6000
+  Exito Face Mesh condicionado: 0.8843
+  Cobertura E2E: 0.4553
+  Cuatro regiones: 107
+
+blur - blur_fuerte
+  Rostros: 13
+  Recall BlazeFace: 0.1538
+  Malla aislada: 0.1538
+  Exito Face Mesh condicionado: 1.0000
+  Cobertura E2E: 0.1538
+  Cuatro regiones: 2
+
+oclusion - sin_oclusion
+  Rostros: 1426
+  Recall BlazeFace: 0.7959
+  Malla aislada: 0.8527
+  Exito Face Mesh condicionado: 0.9507
+  Cobertura E2E: 0.7567
+  Cuatro regiones: 1079
+
+oclusion - oclusion_parcial
+  Rostros: 93
+  Recall BlazeFace: 0.3978
+  Malla aislada: 0.5699
+  Exito Face Mesh condicionado: 0.7568
+  Cobertura E2E: 0.3011
+  Cuatro regiones: 28
+
+oclusion - oclusion_fuerte
+  Rostros: 100
+  Recall BlazeFace: 0.1000
+  Malla aislada: 0.2800
+  Exito Face Mesh condicionado: 0.8000
+  Cobertura E2E: 0.0800
+  Cuatro regiones: 8
+
+pose - pose_tipica
+  Rostros: 1477
+  Recall BlazeFace: 0.7732
+  Malla aislada: 0.8328
+  Exito Face Mesh condicionado: 0.9492
+  Cobertura E2E: 0.7339
+  Cuatro regiones: 1084
+
+pose - pose_atipica
+  Rostros: 142
+  Recall BlazeFace: 0.2817
+  Malla aislada: 0.4718
+  Exito Face Mesh condicionado: 0.7750
+  Cobertura E2E: 0.2183
+  Cuatro regiones: 31
+
+calidad - condicion_utilizable
+  Rostros: 1394
+  Recall BlazeFace: 0.8128
+  Malla aislada: 0.8666
+  Exito Face Mesh condicionado: 0.9506
+  Cobertura E2E: 0.7726
+  Cuatro regiones: 1077
+
+calidad - condicion_dificil
+  Rostros: 225
+  Recall BlazeFace: 0.2178
+  Malla aislada: 0.3956
+  Exito Face Mesh condicionado: 0.7755
+  Cobertura E2E: 0.1689
+  Cuatro regiones: 38
+
+CSV: resultados\wider_facemesh_final_grandes_c030_m030\analisis_condiciones.csv

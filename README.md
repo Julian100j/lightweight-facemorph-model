@@ -68,6 +68,23 @@ La evaluación por tamaño mostró que BlazeFace es apropiado para rostros media
 
 Los resúmenes, CSV e imágenes/videos anotados están en `resultados/`.
 
+### Cierre experimental de MediaPipe Face Mesh
+
+El protocolo final separó determinísticamente las 1.544 imágenes candidatas con rostro grande en 30 % para ajuste y 70 % para evaluación reservada. El barrido comparó confianzas `0.30`, `0.40` y `0.50` con márgenes `0.20` y `0.30`. La configuración seleccionada fue confianza Face Mesh `0.30` y margen `0.30`.
+
+| Métrica final reservada | Resultado |
+|---|---:|
+| Imágenes / rostros grandes | 1.081 / 1.619 |
+| Éxito Face Mesh condicionado a BlazeFace | 1.115/1.182 = 94,33 % |
+| Cobertura extremo a extremo | 1.115/1.619 = 68,87 % |
+| Cuatro regiones cuando existe malla | 1.115/1.115 = 100 % |
+| Pipeline promedio / percentil 95 | 13,062 / 25,372 ms |
+| FPS teóricos | 76,56 |
+| Modelo Face Landmarker | 3,58 MB |
+| Memoria RSS pico observada | 256,09 MB |
+
+Una auditoría visual aleatoria de 100 rostros encontró localización aceptable de ojos, cejas y nariz en 99 %, boca en 95 % y las cuatro regiones conjuntamente en 95 %. Una segunda ejecución produjo resultados funcionales idénticos en las 1.619 filas; la latencia varió de forma normal según la carga del sistema.
+
 ## Instalación local
 
 Se recomienda Python 3.14, que fue la versión empleada en el experimento.
@@ -188,6 +205,47 @@ python evaluar_video_blazeface_facemesh.py --video datos\videos\video-distancia.
 
 `--guardar-recortes-cada 0` desactiva los recortes. Las carpetas masivas de recortes se excluyen de Git porque pueden reconstruirse con estos comandos; los resúmenes, CSV y videos finales sí se conservan.
 
+### 8. Protocolo final y cierre de Face Mesh
+
+Barrido sobre la partición de ajuste:
+
+```powershell
+python optimizar_facemesh_wider.py
+```
+
+Evaluación final sobre el 70 % reservado:
+
+```powershell
+python evaluar_facemesh_wider.py --nombre final_grandes_c030_m030 --confianza-facemesh 0.30 --margen 0.30 --limite 0 --semilla 42 --guardar-ejemplos 100 --particion evaluacion --fraccion-ajuste 0.30 --solo-grandes
+```
+
+Análisis por condiciones visuales:
+
+```powershell
+python analizar_condiciones_facemesh.py
+```
+
+Preparación y cierre de la auditoría visual:
+
+```powershell
+python preparar_auditoria_facemesh.py
+python cerrar_auditoria_facemesh.py
+```
+
+Estandarización de la interfaz hacia MobileFaceNet:
+
+```powershell
+python preparar_entradas_mobilefacenet.py
+```
+
+Comprobación de repetibilidad, después de generar la segunda ejecución:
+
+```powershell
+python comparar_repetibilidad_facemesh.py
+```
+
+El cierre técnico completo está en `resultados/wider_facemesh_final_grandes_c030_m030/cierre_experimentacion_facemesh.txt`.
+
 ## Estructura relevante
 
 ```text
@@ -203,6 +261,12 @@ blazeface/
 ├── evaluar_blazeface_wider_operacional.py
 ├── evaluar_facemesh_wider.py
 ├── evaluar_video_blazeface_facemesh.py
+├── optimizar_facemesh_wider.py
+├── analizar_condiciones_facemesh.py
+├── preparar_auditoria_facemesh.py
+├── cerrar_auditoria_facemesh.py
+├── preparar_entradas_mobilefacenet.py
+├── comparar_repetibilidad_facemesh.py
 ├── probar_facemesh_imagen.py
 ├── Dockerfile
 ├── compose.yaml

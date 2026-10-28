@@ -1,0 +1,23 @@
+{
+  "landmarks_utilizados": 468,
+  "orden_regiones": [
+    "ojos",
+    "cejas",
+    "nariz",
+    "boca"
+  ],
+  "tamano_entrada": [
+    112,
+    112,
+    3
+  ],
+  "espacio_color_tensor": "RGB",
+  "normalizacion": "pixel / 127.5 - 1.0",
+  "preservacion_aspecto": "letterbox",
+  "valor_relleno_uint8": 127,
+  "configuracion_A": "un tensor de rostro completo",
+  "configuracion_B": "cuatro tensores ordenados: ojos, cejas, nariz, boca",
+  "manejo_region_faltante": "marcar muestra invalida; no rellenar con tensor cero",
+  "fusion_embeddings": "se definira y comparara en la experimentacion MobileFaceNet",
+  "convencion_nombre": "muestra_NNN/{pieza}_112.jpg"
+}

@@ -1,0 +1,131 @@
+CIERRE TECNICO DE LA EXPERIMENTACION MEDIAPIPE FACE MESH
+=========================================================
+
+Alcance
+-------
+Se evaluo MediaPipe Face Landmarker bajo la metodologia Face Mesh como segunda
+etapa del pipeline BlazeFace + MediaPipe + MobileFaceNet. Se utilizaron los 468
+landmarks principales para localizar ojos, cejas, nariz y boca. MediaPipe es un
+modelo preentrenado; por tanto, se ajustaron parametros de inferencia y no se
+realizo entrenamiento del modelo.
+
+Protocolo
+---------
+Dataset: WIDER FACE validation.
+Poblacion operativa: imagenes con al menos un rostro grande, raiz(area) >= 96 px.
+Imagenes candidatas: 1544.
+Particion determinista por imagen, semilla 42:
+- Ajuste: 463 imagenes (30 %), 708 rostros grandes.
+- Evaluacion final: 1081 imagenes (70 %), 1619 rostros grandes.
+No se aplicaron filtros de calidad al resultado principal.
+
+Optimizacion
+------------
+Se compararon seis combinaciones:
+- Confianza Face Mesh: 0.30, 0.40 y 0.50.
+- Margen facial: 0.20 y 0.30.
+La seleccion maximizo la cobertura extremo a extremo y uso como desempates el
+exito condicionado y el tiempo. La configuracion ganadora fue:
+- Confianza BlazeFace: 0.50.
+- Confianza Face Mesh: 0.30.
+- Margen facial: 0.30.
+- Supresion BlazeFace: 0.30.
+- IoU de coincidencia: 0.50.
+
+Resultado final reservado
+-------------------------
+BlazeFace:
+- Rostros reales: 1619.
+- Verdaderos positivos: 1182.
+- Falsos positivos: 147.
+- Falsos negativos: 437.
+- Precision: 0.8894.
+- Recall: 0.7301.
+- F1: 0.8019.
+- IoU promedio: 0.6875.
+
+Face Mesh:
+- Malla aislada exitosa: 1297/1619 = 0.8011.
+- Malla integrada exitosa: 1115/1182 = 0.9433 condicionada a BlazeFace.
+- Cobertura extremo a extremo: 1115/1619 = 0.6887.
+- Cuatro regiones integradas: 1115/1115 = 1.0000 cuando existe malla.
+
+Rendimiento
+-----------
+- Modelo Face Landmarker: 3.58 MB.
+- BlazeFace promedio: 4.653 ms/imagen.
+- Face Mesh aislado: 7.520 ms/rostro.
+- Face Mesh integrado: 7.691 ms/rostro detectado.
+- Pipeline: 13.062 ms/imagen.
+- Percentil 95 del pipeline: 25.372 ms.
+- FPS teoricos: 76.56.
+- Memoria RSS inicial: 105.99 MB.
+- Memoria RSS pico observada: 256.09 MB.
+- Incremento RSS observado: 150.11 MB.
+- Plataforma: Windows AMD64, CPU AMD Family 25 Model 33.
+
+Condiciones visuales
+--------------------
+La evaluacion no excluyo casos dificiles. Cobertura extremo a extremo:
+- Sin blur: 0.7338; blur moderado: 0.4553; blur fuerte: 0.1538.
+- Sin oclusion: 0.7567; parcial: 0.3011; fuerte: 0.0800.
+- Pose tipica: 0.7339; pose atipica: 0.2183.
+- Condicion utilizable: 0.7726; condicion dificil: 0.1689.
+Los grupos se solapan. El exito de Face Mesh condicionado a una deteccion valida
+fue 0.9506 en condiciones utilizables y 0.7755 en condiciones dificiles.
+
+Auditoria visual
+----------------
+Se reviso una muestra aleatoria de 100 rostros, semilla 42, mediante 10 hojas de
+contacto. Criterios: correcto, parcial e incorrecto.
+- Ojos: 71 correctos, 28 parciales, 1 incorrecto; 99 % aceptable.
+- Cejas: 71 correctos, 28 parciales, 1 incorrecto; 99 % aceptable.
+- Nariz: 77 correctos, 22 parciales, 1 incorrecto; 99 % aceptable.
+- Boca: 77 correctos, 18 parciales, 5 incorrectos; 95 % aceptable.
+- Conjunto de cuatro regiones: 69 correctos, 26 parciales y 5 incorrectos;
+  95 % de localizacion aceptable.
+Los fallos completos se asociaron con oclusion severa o mezcla de dos rostros.
+La auditoria valida localizacion semantica, no error geometrico de landmarks,
+porque WIDER FACE no proporciona verdad de terreno para los 468 puntos.
+
+Video
+-----
+Configuracion final: confianza BlazeFace 0.50, confianza Face Mesh 0.30 y margen
+0.30.
+- Video normal: cobertura completa 0.9481, 274/289 frames con malla, 33.08 FPS
+  extremo a extremo y racha maxima de fallo de 15 frames.
+- Video a distancia media: cobertura completa 0.9073, 783/863 frames con malla,
+  48.96 FPS extremo a extremo y racha maxima de fallo de 27 frames.
+- En todos los frames con malla se obtuvieron las cuatro regiones.
+Los videos no tienen anotaciones por frame; sus porcentajes representan
+persistencia/cobertura, no precision y recall con verdad de terreno.
+
+Repetibilidad
+-------------
+Se repitio la evaluacion sobre las mismas 1081 imagenes. Las 1619 filas fueron
+funcionalmente identicas. El tiempo promedio cambio de 13.062 a 12.480 ms y los
+FPS de 76.56 a 80.13, variacion esperada por carga del sistema.
+
+Interfaz hacia MobileFaceNet
+----------------------------
+Se validaron 100 muestras:
+- Forma: 112 x 112 x 3.
+- Color del tensor: RGB.
+- Normalizacion: pixel / 127.5 - 1.0, rango [-1, 1].
+- Conservacion de aspecto: letterbox, relleno 127.
+- Orden fijo: ojos, cejas, nariz, boca.
+- Configuracion A: rostro completo.
+- Configuracion B: cuatro tensores morfologicos ordenados.
+- Region faltante: muestra invalida; no se fabrica un tensor cero.
+- Fusion de embeddings: se definira y comparara en MobileFaceNet.
+Las 100 muestras pasaron la validacion de archivos y forma.
+
+Conclusion de cierre
+--------------------
+La etapa MediaPipe Face Mesh queda cerrada para el alcance del proyecto. La
+configuracion final fue seleccionada solo con la particion de ajuste y validada
+en una particion reservada. Se cuantificaron cobertura, latencia, memoria,
+robustez por condicion, correccion semantica de recortes, video, repetibilidad y
+compatibilidad de salida. La siguiente etapa es MobileFaceNet; completar el
+objetivo especifico 2 requiere entrenar/generar embeddings y comparar rostro
+completo frente a regiones morfologicas.

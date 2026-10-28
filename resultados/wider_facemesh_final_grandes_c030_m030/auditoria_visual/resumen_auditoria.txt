@@ -1,0 +1,41 @@
+AUDITORIA VISUAL DE RECORTES FACEMESH
+--------------------------------------
+Muestra aleatoria: 100 rostros
+Semilla de seleccion: 42
+Correcto: pieza visible y centrada.
+Parcial: localizacion correcta con blur, oclusion o recorte parcial.
+Incorrecto: no contiene la pieza esperada.
+
+Region: ojos
+  Correctos: 71
+  Parciales: 28
+  Incorrectos: 1
+  Localizacion aceptable: 99%
+
+Region: cejas
+  Correctos: 71
+  Parciales: 28
+  Incorrectos: 1
+  Localizacion aceptable: 99%
+
+Region: nariz
+  Correctos: 77
+  Parciales: 22
+  Incorrectos: 1
+  Localizacion aceptable: 99%
+
+Region: boca
+  Correctos: 77
+  Parciales: 18
+  Incorrectos: 5
+  Localizacion aceptable: 95%
+
+Conjunto completo de cuatro regiones
+  Correctos: 69
+  Parciales: 26
+  Incorrectos: 5
+  Localizacion aceptable: 95%
+
+La auditoria valida localizacion semantica, no error geometrico de landmarks.
+Detalle: resultados\wider_facemesh_final_grandes_c030_m030\auditoria_visual\auditoria_manual_completada.csv
+Metricas: resultados\wider_facemesh_final_grandes_c030_m030\auditoria_visual\metricas_auditoria.csv

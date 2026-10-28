@@ -1,0 +1,96 @@
+EVALUACION DE MEDIAPIPE FACE MESH EN WIDER FACE
+------------------------------------------------
+Modelo BlazeFace: models\blaze_face_full_range_sparse.tflite
+Modelo Face Mesh: models\face_landmarker.task
+Tamano modelo Face Mesh: 3.58 MB
+Plataforma: Windows AMD64
+Procesador: AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+Semilla: 42
+Particion: ajuste
+Fraccion de ajuste: 0.30
+Imagenes candidatas totales: 1544
+Imagenes en ajuste: 463
+Imagenes en evaluacion: 1081
+Imagenes evaluadas: 463
+Imagenes faltantes: 0
+Filtro de calidad: NO
+Solo grandes: SI
+Confianza BlazeFace: 0.50
+Confianza Face Mesh: 0.50
+IoU minimo: 0.50
+Margen facial: 30.00%
+Landmarks utilizados: 468
+
+PROTOCOLO
+Pequeno: raiz(area) < 32 px, ignorado.
+Mediano: 32 <= raiz(area) < 96 px.
+Grande: raiz(area) >= 96 px.
+Face Mesh aislado usa la caja real de WIDER FACE.
+Pipeline integrado usa la caja predicha por BlazeFace si es TP.
+
+BLAZEFACE EN EL SUBCONJUNTO
+Rostros reales objetivo: 708
+Verdaderos positivos: 537
+Falsos positivos: 62
+Falsos negativos: 171
+Precision: 0.8965
+Recall: 0.7585
+F1: 0.8217
+IoU promedio: 0.6886
+
+FACE MESH POR TAMANO
+Ambito: grande
+  Rostros reales: 708
+  Detectados por BlazeFace: 537
+  Recall de BlazeFace: 0.7585
+  Malla aislada exitosa: 575
+  Tasa de malla aislada: 0.8121
+  Cuatro regiones aisladas: 575
+  Tasa de cuatro regiones aisladas: 0.8121
+  Malla integrada exitosa: 503
+  Exito Face Mesh condicionado a BlazeFace: 0.9367
+  Cobertura extremo a extremo: 0.7105
+  Cuatro regiones integradas: 503
+
+RENDIMIENTO DESPUES DEL CALENTAMIENTO
+BlazeFace por imagen
+  Promedio: 4.446 ms
+  Mediana: 4.365 ms
+  Minimo: 3.720 ms
+  Maximo: 6.014 ms
+  Desviacion estandar: 0.406 ms
+  Percentil 95: 5.207 ms
+
+Face Mesh aislado por rostro
+  Promedio: 7.171 ms
+  Mediana: 7.419 ms
+  Minimo: 1.292 ms
+  Maximo: 11.124 ms
+  Desviacion estandar: 1.499 ms
+  Percentil 95: 8.786 ms
+
+Face Mesh integrado por rostro detectado
+  Promedio: 7.463 ms
+  Mediana: 7.404 ms
+  Minimo: 1.344 ms
+  Maximo: 11.812 ms
+  Desviacion estandar: 0.753 ms
+  Percentil 95: 8.668 ms
+
+Pipeline por imagen
+  Promedio: 13.102 ms
+  Mediana: 12.054 ms
+  Minimo: 3.824 ms
+  Maximo: 59.373 ms
+  Desviacion estandar: 6.528 ms
+  Percentil 95: 25.491 ms
+
+FPS teoricos del pipeline: 76.33
+Memoria RSS inicial: 0.00 MB
+Memoria RSS pico observada: 0.00 MB
+Incremento RSS observado: 0.00 MB
+
+ARCHIVOS GENERADOS
+CSV por rostro: resultados\wider_facemesh_ajuste_c50_m30\resultados_por_rostro.csv
+Imagenes anotadas: resultados\wider_facemesh_ajuste_c50_m30\imagenes_anotadas
+Recortes de ejemplos: resultados\wider_facemesh_ajuste_c50_m30\recortes_ejemplos

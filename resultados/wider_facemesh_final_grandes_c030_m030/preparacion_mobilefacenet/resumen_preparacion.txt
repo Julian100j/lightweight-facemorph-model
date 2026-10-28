@@ -1,0 +1,15 @@
+PREPARACION DE SALIDA FACEMESH PARA MOBILEFACENET
+-------------------------------------------------
+Muestras procesadas: 100
+Muestras validas: 100
+Muestras invalidas por archivo/forma: 0
+Forma de cada tensor: 112 x 112 x 3
+Color: RGB
+Normalizacion: [-1, 1]
+Aspecto: conservado mediante letterbox con relleno 127
+Orden: ojos, cejas, nariz, boca
+Faltantes: muestra invalida; no se fabrican regiones con ceros
+La fusion de embeddings se evaluara con MobileFaceNet.
+
+Configuracion: resultados\wider_facemesh_final_grandes_c030_m030\preparacion_mobilefacenet\configuracion_salida_facemesh.json
+Manifest: resultados\wider_facemesh_final_grandes_c030_m030\preparacion_mobilefacenet\manifest_preparacion.csv

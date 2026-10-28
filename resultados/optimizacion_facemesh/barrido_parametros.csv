@@ -1,0 +1,7 @@
+nombre,confianza_facemesh,margen,rostros_reales,detectados_blazeface,malla_aislada,tasa_malla_aislada,malla_integrada,exito_condicionado,cobertura_e2e,cuatro_regiones,tiempo_pipeline_ms,memoria_rss_pico_mb
+ajuste_c30_m30,0.30,0.30,708,537,579,0.817797,508,0.945996,0.717514,508,13.176,0.00
+ajuste_c40_m30,0.40,0.30,708,537,575,0.812147,506,0.942272,0.714689,506,13.588,0.00
+ajuste_c50_m30,0.50,0.30,708,537,575,0.812147,503,0.936685,0.710452,503,13.102,0.00
+ajuste_c40_m20,0.40,0.20,708,537,568,0.802260,501,0.932961,0.707627,501,12.942,0.00
+ajuste_c30_m20,0.30,0.20,708,537,572,0.807910,501,0.932961,0.707627,501,13.111,0.00
+ajuste_c50_m20,0.50,0.20,708,537,565,0.798023,500,0.931099,0.706215,500,12.902,0.00

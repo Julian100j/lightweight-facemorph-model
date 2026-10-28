@@ -1,0 +1,17 @@
+OPTIMIZACION DE MEDIAPIPE FACE MESH
+------------------------------------
+Particion: ajuste (30 % de imagenes candidatas con rostro grande)
+Semilla: 42
+Criterio: mayor cobertura E2E; desempate por exito condicionado y tiempo.
+
+CONFIGURACION SELECCIONADA
+Confianza Face Mesh: 0.30
+Margen facial: 30%
+Rostros reales: 708
+Cobertura E2E: 0.7175
+Exito condicionado: 0.9460
+Malla aislada: 0.8178
+Cuatro regiones: 508
+Tiempo pipeline: 13.176 ms
+
+Tabla completa: resultados\optimizacion_facemesh\barrido_parametros.csv

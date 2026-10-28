@@ -14,9 +14,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
+import platform
 import random
 import statistics
 import time
+import ctypes
 from pathlib import Path
 
 import cv2
@@ -65,6 +68,21 @@ def argumentos_linea_comandos() -> argparse.Namespace:
     parser.add_argument("--semilla", type=int, default=42)
     parser.add_argument("--guardar-ejemplos", type=int, default=20)
     parser.add_argument(
+        "--particion",
+        choices=("todas", "ajuste", "evaluacion"),
+        default="todas",
+        help=(
+            "Divide determinísticamente las imágenes candidatas. Use ajuste "
+            "para seleccionar parámetros y evaluacion para el resultado final."
+        ),
+    )
+    parser.add_argument(
+        "--fraccion-ajuste",
+        type=float,
+        default=0.30,
+        help="Fracción de imágenes reservada para ajuste (0 < valor < 1).",
+    )
+    parser.add_argument(
         "--filtrar-calidad",
         action="store_true",
         help="Ignora blur fuerte, oclusion fuerte y pose atipica.",
@@ -79,6 +97,47 @@ def argumentos_linea_comandos() -> argparse.Namespace:
 
 def limitar(valor: int, minimo: int, maximo: int) -> int:
     return max(minimo, min(valor, maximo))
+
+
+def memoria_rss_mb() -> float:
+    """Devuelve la memoria residente actual del proceso sin dependencias externas."""
+    if os.name == "nt":
+        class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+            _fields_ = [
+                ("cb", ctypes.c_ulong),
+                ("PageFaultCount", ctypes.c_ulong),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+
+        contador = PROCESS_MEMORY_COUNTERS()
+        contador.cb = ctypes.sizeof(contador)
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        psapi = ctypes.WinDLL("psapi", use_last_error=True)
+        kernel32.GetCurrentProcess.restype = ctypes.c_void_p
+        psapi.GetProcessMemoryInfo.argtypes = (
+            ctypes.c_void_p,
+            ctypes.POINTER(PROCESS_MEMORY_COUNTERS),
+            ctypes.c_ulong,
+        )
+        psapi.GetProcessMemoryInfo.restype = ctypes.c_int
+        proceso = kernel32.GetCurrentProcess()
+        correcto = psapi.GetProcessMemoryInfo(
+            proceso, ctypes.byref(contador), contador.cb
+        )
+        return contador.WorkingSetSize / (1024 * 1024) if correcto else 0.0
+
+    statm = Path("/proc/self/statm")
+    if statm.exists():
+        paginas = int(statm.read_text(encoding="utf-8").split()[1])
+        return paginas * os.sysconf("SC_PAGE_SIZE") / (1024 * 1024)
+    return 0.0
 
 
 def ampliar_xyxy(
@@ -279,6 +338,8 @@ def escribir_csv(ruta: Path, filas: list[dict]) -> None:
 
 def main() -> None:
     args = argumentos_linea_comandos()
+    if not 0 < args.fraccion_ajuste < 1:
+        raise ValueError("--fraccion-ajuste debe estar entre 0 y 1.")
     modelo_blazeface = Path(args.modelo_blazeface)
     modelo_facemesh = Path(args.modelo_facemesh)
     for ruta, nombre in (
@@ -309,12 +370,24 @@ def main() -> None:
         if objetivos:
             candidatos.append(registro)
 
-    seleccionados = list(candidatos)
+    candidatos_ordenados = sorted(candidatos, key=lambda r: r["imagen"])
+    candidatos_barajados = list(candidatos_ordenados)
+    random.Random(args.semilla).shuffle(candidatos_barajados)
+    corte_ajuste = round(len(candidatos_barajados) * args.fraccion_ajuste)
+    ajuste = candidatos_barajados[:corte_ajuste]
+    evaluacion = candidatos_barajados[corte_ajuste:]
+    if args.particion == "ajuste":
+        seleccionados = ajuste
+    elif args.particion == "evaluacion":
+        seleccionados = evaluacion
+    else:
+        seleccionados = candidatos_ordenados
+
     if args.limite > 0 and args.limite < len(seleccionados):
-        seleccionados = random.Random(args.semilla).sample(
+        seleccionados = random.Random(args.semilla + 1).sample(
             seleccionados, args.limite
         )
-        seleccionados.sort(key=lambda r: r["imagen"])
+    seleccionados.sort(key=lambda r: r["imagen"])
 
     cantidad_ejemplos = min(args.guardar_ejemplos, len(seleccionados))
     ejemplos = {
@@ -353,6 +426,8 @@ def main() -> None:
     tiempos_integrado = []
     tiempos_pipeline = []
     imagenes_faltantes = 0
+    rss_inicial = memoria_rss_mb()
+    rss_pico = rss_inicial
 
     print(f"Imagenes candidatas: {len(candidatos)}")
     print(f"Imagenes que se evaluaran: {len(seleccionados)}")
@@ -361,6 +436,7 @@ def main() -> None:
         vision.FaceDetector.create_from_options(opciones_detector) as detector,
         vision.FaceLandmarker.create_from_options(opciones_facemesh) as facemesh,
     ):
+        rss_pico = max(rss_pico, memoria_rss_mb())
         # Calentamiento para excluir la inicializacion de las metricas.
         if seleccionados:
             primero = seleccionados[0]
@@ -581,6 +657,7 @@ def main() -> None:
 
             if numero % 10 == 0 or numero == len(seleccionados):
                 print(f"Procesadas: {numero}/{len(seleccionados)}")
+            rss_pico = max(rss_pico, memoria_rss_mb())
 
     escribir_csv(salida / "resultados_por_rostro.csv", filas)
 
@@ -597,7 +674,15 @@ def main() -> None:
         "------------------------------------------------",
         f"Modelo BlazeFace: {modelo_blazeface}",
         f"Modelo Face Mesh: {modelo_facemesh}",
+        f"Tamano modelo Face Mesh: {modelo_facemesh.stat().st_size / (1024 * 1024):.2f} MB",
+        f"Plataforma: {platform.system()} {platform.machine()}",
+        f"Procesador: {platform.processor() or 'No reportado'}",
         f"Semilla: {args.semilla}",
+        f"Particion: {args.particion}",
+        f"Fraccion de ajuste: {args.fraccion_ajuste:.2f}",
+        f"Imagenes candidatas totales: {len(candidatos)}",
+        f"Imagenes en ajuste: {len(ajuste)}",
+        f"Imagenes en evaluacion: {len(evaluacion)}",
         f"Imagenes evaluadas: {len(seleccionados) - imagenes_faltantes}",
         f"Imagenes faltantes: {imagenes_faltantes}",
         f"Filtro de calidad: {'SI' if args.filtrar_calidad else 'NO'}",
@@ -692,6 +777,9 @@ def main() -> None:
     resumen.extend(
         [
             f"FPS teoricos del pipeline: {fps_pipeline:.2f}",
+            f"Memoria RSS inicial: {rss_inicial:.2f} MB",
+            f"Memoria RSS pico observada: {rss_pico:.2f} MB",
+            f"Incremento RSS observado: {max(0.0, rss_pico - rss_inicial):.2f} MB",
             "",
             "ARCHIVOS GENERADOS",
             f"CSV por rostro: {salida / 'resultados_por_rostro.csv'}",
