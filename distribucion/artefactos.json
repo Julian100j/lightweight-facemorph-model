@@ -1,14 +1,33 @@
-{
-  "archivo": "artefactos_experimentales.zip",
-  "version": "2026-11-03",
-  "tamano_bytes": 874775225,
-  "sha256": "2EC73A8D306C833AEA606A6EC8EE76B54D1EF57E169304329647AAEDAE262928",
-  "entradas_zip": 10522,
-  "url_descarga": "PENDIENTE_GOOGLE_DRIVE",
-  "contenido": [
-    "datos/widerface/",
-    "datos/videos/",
-    "resultados/fase_01_blazeface/",
-    "resultados/fase_02_facemesh/"
-  ]
+﻿{
+    "archivo":  "artefactos_experimentales_completo.zip",
+    "version":  2,
+    "creado_utc":  "2026-11-04T03:51:54.8680386Z",
+    "git_commit_referencia":  "7800246c8555ee4df628b4c4b7e4ac3f1c6232c2",
+    "tamano_bytes":  1618445728,
+    "sha256":  "9307C1647DE92D0B786247D1AADD4A6B06CF69010283BBA911F6B2B64FE72ABD",
+    "entradas_zip":  30111,
+    "archivos_zip":  23460,
+    "url_descarga":  "PENDIENTE_NUEVA_VERSION_GOOGLE_DRIVE",
+    "contenido":  [
+                      "datos",
+                      "models",
+                      "resultados"
+                  ],
+    "inventario":  [
+                       {
+                           "ruta":  "datos",
+                           "archivos":  16473,
+                           "bytes":  570696533
+                       },
+                       {
+                           "ruta":  "models",
+                           "archivos":  8,
+                           "bytes":  32971616
+                       },
+                       {
+                           "ruta":  "resultados",
+                           "archivos":  6979,
+                           "bytes":  1216838255
+                       }
+                   ]
 }

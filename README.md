@@ -230,15 +230,15 @@ Los resultados con imágenes se conservan localmente. Las tablas de la fase 3 es
 
 ## Recuperar el proyecto experimental completo
 
-El repositorio se mantiene ligero. El dataset, los videos autorizados y todos los resultados se distribuyen en `artefactos_experimentales.zip` mediante almacenamiento externo.
+El paquete actualizado se llama `artefactos_experimentales_completo.zip`. Incluye las carpetas datos, models y resultados completas, con WIDER FACE, LFW, videos y las tres fases experimentales. El código y la documentación se obtienen al clonar GitHub.
 
 Después de clonar, descargue el ZIP y ejecute:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\preparar_proyecto.ps1 -ArchivoArtefactos "C:\ruta\artefactos_experimentales.zip" -Sha256 "2EC73A8D306C833AEA606A6EC8EE76B54D1EF57E169304329647AAEDAE262928"
+powershell -ExecutionPolicy Bypass -File .\preparar_proyecto.ps1 -ArchivoArtefactos "C:\ruta\artefactos_experimentales_completo.zip" -Sha256 "9307C1647DE92D0B786247D1AADD4A6B06CF69010283BBA911F6B2B64FE72ABD"
 ```
 
-El instalador restaura las carpetas locales, crea el entorno virtual, instala dependencias y ejecuta la prueba funcional. También admite `-ArtefactosUrl` cuando se configure un enlace de descarga directa. Consulte [distribucion/README.md](distribucion/README.md).
+El instalador restaura las carpetas locales, crea el entorno virtual, instala las dependencias base y de entrenamiento de MobileFaceNet y ejecuta la prueba funcional. También admite `-ArtefactosUrl` cuando se configure un enlace de descarga directa. El manifiesto de la versión está en distribucion/artefactos.json. Consulte [distribucion/README.md](distribucion/README.md).
 
 ## Reproducibilidad y privacidad
 
