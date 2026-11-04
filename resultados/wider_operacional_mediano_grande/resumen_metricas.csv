@@ -1,4 +1,0 @@
-﻿ambito,rostros_reales,predicciones,tp,fp,fn,predicciones_ignoradas,precision,recall,f1,iou_promedio
-mediano,8606,4692,2178,792,6428,1722,0.7333,0.2531,0.3763,0.6685
-grande,2327,4692,1719,792,608,2181,0.6846,0.7387,0.7106,0.6879
-mediano_grande,10933,4692,3897,792,7036,3,0.8311,0.3564,0.4989,0.6771

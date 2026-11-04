@@ -16,4 +16,4 @@ services:
       - type: bind
         source: ./resultados
         target: /app/resultados
-    command: ["python", "detectar_imagen.py"]
+    command: ["python", "-m", "scripts.fase_01_blazeface.detectar_imagen"]

@@ -1,0 +1,14 @@
+{
+  "archivo": "artefactos_experimentales.zip",
+  "version": "2026-11-03",
+  "tamano_bytes": 874775225,
+  "sha256": "2EC73A8D306C833AEA606A6EC8EE76B54D1EF57E169304329647AAEDAE262928",
+  "entradas_zip": 10522,
+  "url_descarga": "PENDIENTE_GOOGLE_DRIVE",
+  "contenido": [
+    "datos/widerface/",
+    "datos/videos/",
+    "resultados/fase_01_blazeface/",
+    "resultados/fase_02_facemesh/"
+  ]
+}

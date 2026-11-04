@@ -27,12 +27,23 @@ Thumbs.db
 coverage.xml
 htmlcov/
 
-# Recortes masivos regenerables
-resultados/**/recortes_morfologicos/
-resultados/**/recortes_ejemplos/
+# Dataset externo: se descarga localmente siguiendo datos/README.md
+datos/widerface/
 
-# Ensayos intermedios de video; se conservan solo los resultados finales
-resultados/video_pipeline_normal/
-resultados/video_pipeline_distancia/
-resultados/video_pipeline_normal_c030_m030/
-resultados/video_pipeline_distancia_c030_m030/
+# Videos personales o de experimentación
+datos/videos/*.mp4
+!datos/videos/.gitkeep
+
+# Resultados regenerables: Git conserva solo documentación y estructura
+resultados/**
+!resultados/README.md
+!resultados/fase_01_blazeface/
+!resultados/fase_01_blazeface/.gitkeep
+!resultados/fase_02_facemesh/
+!resultados/fase_02_facemesh/.gitkeep
+!resultados/fase_03_mobilefacenet/
+!resultados/fase_03_mobilefacenet/.gitkeep
+
+# Paquete completo compartido por almacenamiento externo
+distribucion/*.zip
+distribucion/*.zip.sha256

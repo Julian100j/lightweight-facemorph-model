@@ -29,10 +29,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Copias explícitas: los datasets, videos y resultados no entran en la imagen.
-COPY *.py ./
+COPY scripts/ ./scripts/
 COPY models/ ./models/
-COPY datos/prueba.jpg ./datos/prueba.jpg
+COPY datos/ejemplos/prueba.jpg ./datos/ejemplos/prueba.jpg
 
 RUN mkdir -p /app/resultados /app/datos/videos /app/datos/widerface
 
-CMD ["python", "detectar_imagen.py"]
+CMD ["python", "-m", "scripts.fase_01_blazeface.detectar_imagen"]
