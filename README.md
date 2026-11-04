@@ -232,7 +232,7 @@ Los resultados con imágenes se conservan localmente. Las tablas de la fase 3 es
 
 El paquete actualizado se llama `artefactos_experimentales_completo.zip`. Incluye las carpetas datos, models y resultados completas, con WIDER FACE, LFW, videos y las tres fases experimentales. El código y la documentación se obtienen al clonar GitHub.
 
-Después de clonar, descargue el ZIP y ejecute:
+Después de clonar, [descargue el ZIP completo desde Google Drive](https://drive.google.com/file/d/1borxQnsw_ODC-EfZLkdhI0XULL_AbZV0/view?usp=drive_link). Guarde el archivo en su equipo y ejecute el comando indicando su ruta local.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\preparar_proyecto.ps1 -ArchivoArtefactos "C:\ruta\artefactos_experimentales_completo.zip" -Sha256 "9307C1647DE92D0B786247D1AADD4A6B06CF69010283BBA911F6B2B64FE72ABD"

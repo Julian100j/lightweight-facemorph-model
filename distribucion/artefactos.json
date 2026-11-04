@@ -7,7 +7,8 @@
     "sha256":  "9307C1647DE92D0B786247D1AADD4A6B06CF69010283BBA911F6B2B64FE72ABD",
     "entradas_zip":  30111,
     "archivos_zip":  23460,
-    "url_descarga":  "PENDIENTE_NUEVA_VERSION_GOOGLE_DRIVE",
+    "url_descarga":  "https://drive.google.com/file/d/1borxQnsw_ODC-EfZLkdhI0XULL_AbZV0/view?usp=drive_link",
+    "metodo_descarga":  "manual_desde_google_drive",
     "contenido":  [
                       "datos",
                       "models",
