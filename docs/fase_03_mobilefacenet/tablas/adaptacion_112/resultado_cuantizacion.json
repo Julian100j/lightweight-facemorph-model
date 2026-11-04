@@ -1,0 +1,147 @@
+{
+  "configuracion": {
+    "metodo": "Ajuste ridge de cabeza 512 con prior preentrenado + calibracion QDQ INT8",
+    "resolucion": 112,
+    "regularizaciones": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "calibracion_int8": "256 fotos de entrenamiento, semilla 20261103",
+    "nota_evaluacion": "Prueba reutilizada despues del ensayo compacto anterior; resultado exploratorio"
+  },
+  "seleccion": {
+    "regularizacion": 0.1,
+    "archivo": "adaptado8_112_r0.1.onnx",
+    "umbral": 0.21810507739622775,
+    "mse_entrenamiento": 0.11513136970763409,
+    "mse_prior": 0.3184299751252047,
+    "exactitud": 0.9956896551724138,
+    "exactitud_balanceada": 0.9956896551724139,
+    "far": 0.0034482758620689655,
+    "tar": 0.9948275862068966,
+    "frr": 0.005172413793103403,
+    "tp": 577,
+    "fp": 2,
+    "fn": 3,
+    "tn": 578,
+    "precision": 0.9965457685664939,
+    "f1": 0.9956859361518551,
+    "roc_auc": 0.9995214030915577,
+    "exactitud_ic95_wilson": [
+      0.9899494300147885,
+      0.9981575426179133
+    ]
+  },
+  "fotos_train": 4399,
+  "pares_val": 1160,
+  "pares_test": 1006,
+  "resultados": {
+    "completo_fp32": {
+      "modelo": "w600k_mbf.onnx",
+      "bytes": 13616099,
+      "umbral": 0.23556552355865076,
+      "exactitud_validacion": 0.996551724137931,
+      "exactitud": 0.9970178926441352,
+      "exactitud_balanceada": 0.9970178926441352,
+      "far": 0.0019880715705765406,
+      "tar": 0.9960238568588469,
+      "frr": 0.003976143141153132,
+      "tp": 501,
+      "fp": 1,
+      "fn": 2,
+      "tn": 502,
+      "precision": 0.99800796812749,
+      "f1": 0.9970149253731343,
+      "roc_auc": 0.9999920951428606,
+      "exactitud_ic95_wilson": [
+        0.9912689874476077,
+        0.9989853257040786
+      ],
+      "mediana_ms": 8.71010000082606,
+      "p95_ms": 9.078109999518347,
+      "pipeline_estimado_ms": 21.80940000107512
+    },
+    "ocho_sin_ajuste_fp32": {
+      "modelo": "w600k_mbf.onnx",
+      "bytes": 13616099,
+      "umbral": 0.2124218031347438,
+      "exactitud_validacion": 0.9956896551724138,
+      "exactitud": 0.9940357852882704,
+      "exactitud_balanceada": 0.9940357852882704,
+      "far": 0.011928429423459244,
+      "tar": 1.0,
+      "frr": 0.0,
+      "tp": 503,
+      "fp": 6,
+      "fn": 0,
+      "tn": 497,
+      "precision": 0.9882121807465619,
+      "f1": 0.9940711462450593,
+      "roc_auc": 0.9999723330000119,
+      "exactitud_ic95_wilson": [
+        0.9870489848285703,
+        0.9972638024442059
+      ],
+      "mediana_ms": 8.742050000364543,
+      "p95_ms": 8.932565001305193,
+      "pipeline_estimado_ms": 22.587650000787107
+    },
+    "ocho_entrenado_fp32": {
+      "modelo": "adaptado8_112_r0.1.onnx",
+      "bytes": 13604451,
+      "umbral": 0.21810495145477699,
+      "exactitud_validacion": 0.9956896551724138,
+      "exactitud": 0.9990059642147118,
+      "exactitud_balanceada": 0.9990059642147118,
+      "far": 0.0019880715705765406,
+      "tar": 1.0,
+      "frr": 0.0,
+      "tp": 503,
+      "fp": 1,
+      "fn": 0,
+      "tn": 502,
+      "precision": 0.998015873015873,
+      "f1": 0.9990069513406157,
+      "roc_auc": 0.9999960475714302,
+      "exactitud_ic95_wilson": [
+        0.994390819170612,
+        0.9998245112336811
+      ],
+      "mediana_ms": 8.675849999235652,
+      "p95_ms": 8.875944999726926,
+      "pipeline_estimado_ms": 22.521449999658216
+    },
+    "ocho_entrenado_int8": {
+      "modelo": "adaptado8_112_int8_v13.onnx",
+      "bytes": 3668066,
+      "umbral": 0.2183033293485127,
+      "exactitud_validacion": 0.9896551724137931,
+      "exactitud": 0.9850894632206759,
+      "exactitud_balanceada": 0.985089463220676,
+      "far": 0.015904572564612324,
+      "tar": 0.9860834990059643,
+      "frr": 0.013916500994035741,
+      "tp": 496,
+      "fp": 8,
+      "fn": 7,
+      "tn": 495,
+      "precision": 0.9841269841269841,
+      "f1": 0.9851042701092354,
+      "roc_auc": 0.9995019940002134,
+      "exactitud_ic95_wilson": [
+        0.9755446455517877,
+        0.990943564084258
+      ],
+      "mediana_ms": 24.130450000484416,
+      "p95_ms": 25.319079998917,
+      "pipeline_estimado_ms": 37.97605000090698
+    },
+    "completo_opencv": {
+      "mediana_ms": 18.267700000251352,
+      "p95_ms": 18.47642000138876,
+      "pipeline_estimado_ms": 31.36700000050041
+    }
+  }
+}

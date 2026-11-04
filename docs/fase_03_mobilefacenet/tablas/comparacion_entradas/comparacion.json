@@ -1,0 +1,89 @@
+{
+  "modelo_sha256": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f",
+  "modelo_bytes": 13616099,
+  "semilla": 42,
+  "opencv_hilos": 1,
+  "fotos_originales": 4992,
+  "fotos_alineadas": 4956,
+  "fotos_con_8_regiones": 4866,
+  "pares_originales": {
+    "ajuste": 2200,
+    "prueba": 1000
+  },
+  "pares_comunes": {
+    "ajuste": 2095,
+    "prueba": 944
+  },
+  "metodo": "Union de cajas semanticas sobre rostro alineado; fondo RGB 128",
+  "resultados": {
+    "completo": {
+      "umbral": 0.25810991544100353,
+      "exactitud": 0.9936440677966102,
+      "exactitud_balanceada": 0.9936305732484076,
+      "far": 0.0,
+      "tar": 0.9872611464968153,
+      "frr": 0.01273885350318471,
+      "tp": 465,
+      "fp": 0,
+      "fn": 6,
+      "tn": 473,
+      "precision": 1.0,
+      "f1": 0.9935897435897436,
+      "roc_auc": 0.9965392332449065,
+      "exactitud_ic95_wilson": [
+        0.9862027594937649,
+        0.9970838993741303
+      ],
+      "forward_mediana_ms": 18.450300000040443,
+      "entrada_mediana_ms": 0.0,
+      "pipeline_mediana_ms": 32.89799999947718,
+      "pipeline_p95_ms": 39.11439000003155
+    },
+    "regiones4": {
+      "umbral": 0.2887563433500415,
+      "exactitud": 0.9735169491525424,
+      "exactitud_balanceada": 0.9735235632880427,
+      "far": 0.02959830866807611,
+      "tar": 0.9766454352441614,
+      "frr": 0.023354564755838636,
+      "tp": 460,
+      "fp": 14,
+      "fn": 11,
+      "tn": 459,
+      "precision": 0.9704641350210971,
+      "f1": 0.9735449735449735,
+      "roc_auc": 0.9960320132146528,
+      "exactitud_ic95_wilson": [
+        0.9611969995306235,
+        0.9819985723877223
+      ],
+      "forward_mediana_ms": 18.447899999955553,
+      "entrada_mediana_ms": 1.3552000000345288,
+      "pipeline_mediana_ms": 34.34480000032636,
+      "pipeline_p95_ms": 40.812320002078195
+    },
+    "regiones8": {
+      "umbral": 0.2611879021013995,
+      "exactitud": 0.9915254237288136,
+      "exactitud_balanceada": 0.991516408343545,
+      "far": 0.004228329809725159,
+      "tar": 0.9872611464968153,
+      "frr": 0.01273885350318471,
+      "tp": 465,
+      "fp": 2,
+      "fn": 6,
+      "tn": 471,
+      "precision": 0.9957173447537473,
+      "f1": 0.9914712153518124,
+      "roc_auc": 0.9967277575039388,
+      "exactitud_ic95_wilson": [
+        0.983366828573959,
+        0.9956997158781942
+      ],
+      "forward_mediana_ms": 18.449400000463356,
+      "entrada_mediana_ms": 1.5597000001434935,
+      "pipeline_mediana_ms": 34.58310000132769,
+      "pipeline_p95_ms": 41.141079997942136
+    }
+  }
+}

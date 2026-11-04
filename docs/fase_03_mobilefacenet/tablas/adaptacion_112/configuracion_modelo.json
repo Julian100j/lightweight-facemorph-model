@@ -1,0 +1,21 @@
+{
+  "modelo": "ocho_regiones_entrenado_int8.onnx",
+  "sha256": "ba907be58cb5053804f091e5fd43d35da8a5da94aaa3816e91a7368904305fea",
+  "entrada": [
+    1,
+    3,
+    112,
+    112
+  ],
+  "color": "RGB",
+  "normalizacion": "(pixel-127.5)/127.5",
+  "mascara": "Union de cajas de ocho regiones; fondo RGB 128",
+  "salida_dimensiones": 512,
+  "comparacion": "L2 + similitud coseno",
+  "umbral_validacion": 0.2183033293485127,
+  "blazeface_confianza": 0.5,
+  "facemesh_confianza": 0.3,
+  "margen": 0.3,
+  "motor": "ONNX Runtime CPUExecutionProvider, un hilo",
+  "estado": "Ensayo INT8 rechazado por precision y latencia en este equipo"
+}

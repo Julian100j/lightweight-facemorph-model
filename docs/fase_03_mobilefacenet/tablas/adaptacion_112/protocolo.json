@@ -1,0 +1,12 @@
+{
+  "metodo": "Ajuste ridge de cabeza 512 con prior preentrenado + calibracion QDQ INT8",
+  "resolucion": 112,
+  "regularizaciones": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "calibracion_int8": "256 fotos de entrenamiento, semilla 20261103",
+  "nota_evaluacion": "Prueba reutilizada despues del ensayo compacto anterior; resultado exploratorio"
+}

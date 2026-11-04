@@ -2,7 +2,7 @@
 
 Proyecto de grado orientado a reducir la carga computacional del reconocimiento facial en equipos con recursos limitados. La implementación actual detecta el rostro con BlazeFace, obtiene 468 landmarks con MediaPipe Face Landmarker/Face Mesh y extrae ocho regiones morfológicas sin ejecutar una red adicional.
 
-> Estado: las fases de BlazeFace y Face Mesh están implementadas y evaluadas. MobileFaceNet corresponde a la siguiente fase experimental.
+> Estado: BlazeFace y Face Mesh están implementados y evaluados. MobileFaceNet tiene una primera comparación experimental de rostro completo y máscaras de cuatro y ocho regiones sobre LFW.
 
 ## Arquitectura actual
 
@@ -17,7 +17,7 @@ MediaPipe Face Mesh — 468 landmarks
         ↓
 Ojos · cejas · nariz · boca · frente · pómulos · mentón
         ↓
-MobileFaceNet — siguiente fase
+MobileFaceNet adaptado a ocho regiones — candidato FP32
 ```
 
 Las regiones adicionales se calculan geométricamente sobre la misma malla. No se incorpora otro detector y el costo incremental medido fue aproximadamente 0,009 ms por rostro.
@@ -29,7 +29,7 @@ blazeface/
 ├── scripts/
 │   ├── fase_01_blazeface/       # Detección, benchmark y WIDER FACE
 │   ├── fase_02_facemesh/        # Malla, regiones, auditoría y video/webcam
-│   ├── fase_03_mobilefacenet/    # Preparación de la siguiente fase
+│   ├── fase_03_mobilefacenet/    # Verificación, entrenamiento y cuantización
 │   ├── utilidades/               # Verificación del entorno
 │   └── rutas.py                  # Rutas comunes del proyecto
 ├── datos/
@@ -75,9 +75,11 @@ models/blaze_face_short_range.tflite
 models/blaze_face_full_range.tflite
 models/blaze_face_full_range_sparse.tflite
 models/face_landmarker.task
+models/mobilefacenet/w600k_mbf.onnx
+models/mobilefacenet/ocho_regiones_entrenado_fp32.onnx
 ```
 
-WIDER FACE y los videos no se publican. Consulte [datos/README.md](datos/README.md) para preparar las rutas locales.
+Consulte [datos/README.md](datos/README.md) para preparar WIDER FACE, LFW y los videos locales.
 
 ## Fase 1 — BlazeFace
 
@@ -168,13 +170,40 @@ Controles: `Q` o `Esc` cierra; `S` guarda una captura. Si la cámara no abre, pr
 
 ## Fase 3 — MobileFaceNet
 
-La fase todavía no está ejecutada. La preparación inicial se encuentra en:
+La comparación de las tres entradas utiliza los mismos 944 pares de prueba de LFW que conservaron todas las regiones válidas.
+
+| Entrada | Exactitud | F1 | Pipeline mediana |
+|---|---:|---:|---:|
+| Rostro completo | 99,36 % | 0,9936 | 32,90 ms |
+| Cuatro regiones | 97,35 % | 0,9735 | 34,34 ms |
+| Ocho regiones | 99,15 % | 0,9915 | 34,58 ms |
+
+Se ajustó un umbral por variante sobre 2.095 pares de desarrollo separados de los de prueba. La cobertura de pares de prueba fue 944/1.000. El tamaño de entrada permanece en 112 × 112 y se ejecuta una inferencia por imagen. Las máscaras conservan parte de los píxeles del rostro y agregan un costo de preparación.
+
+Consulte [el informe de comparación](docs/fase_03_mobilefacenet/COMPARACION_MOBILEFACENET_LFW.md), que incluye los comandos de reproducción. La documentación de esta fase está agrupada en [su índice](docs/fase_03_mobilefacenet/README.md). La preparación inicial de entradas anterior permanece disponible mediante
 
 ```powershell
 python -m scripts.fase_03_mobilefacenet.preparar_entradas_mobilefacenet
 ```
 
-La experimentación deberá comparar rostro completo, cuatro regiones y ocho regiones, midiendo precisión de identificación, latencia, memoria y tamaño del modelo.
+### Entrenamiento y optimización exploratoria de ocho regiones
+
+Se entrenó una corrección de la cabeza preentrenada con 4.399 imágenes utilizables. Se separaron identidades de entrenamiento, validación y prueba. La configuración de 112 × 112 en FP32 obtuvo 99,90 % en 1.006 pares exploratorios, frente a 99,70 % del rostro completo.
+
+| Configuración CPU | Exactitud | Pipeline estimado |
+|---|---:|---:|
+| Rostro completo, OpenCV anterior | 99,70 % | 31,37 ms |
+| Rostro completo, ONNX Runtime | 99,70 % | 21,81 ms |
+| Ocho regiones entrenadas FP32, ONNX Runtime | 99,90 % | 22,52 ms |
+| Ocho regiones entrenadas INT8, ONNX Runtime | 98,51 % | 37,98 ms |
+
+La candidata conservada es FP32. El ahorro de 28,2 % frente al sistema anterior procede del cambio de motor. Con ONNX Runtime en ambos casos, el rostro completo continúa siendo un poco más rápido. La reducción de operaciones de la CNN conservando precisión sigue pendiente. La cuantización INT8 se rechazó por rendimiento en este equipo.
+
+Se entrenaron también alumnos de menor resolución con cabezas compactas. El seleccionado de 96 píxeles alcanzó 96,72 % y no cumplió la tolerancia de precisión. La adaptación posterior a 112 píxeles reutilizó las identidades de prueba, por lo que requiere confirmación independiente. Las diferencias de exactitud observadas corresponden a pocos errores.
+
+El checkpoint base y la candidata entrenada se incluyen en [models/mobilefacenet](models/mobilefacenet/README.md), junto con procedencia, hashes y configuración. Los datasets y los resultados con imágenes se distribuyen externamente.
+
+Consulte [el informe de entrenamiento y reproducción](docs/fase_03_mobilefacenet/ENTRENAMIENTO_OCHO_REGIONES.md). La memoria de ejecución y la evaluación del caso de asistencia siguen pendientes.
 
 ## Docker
 
@@ -197,7 +226,7 @@ resultados/fase_02_facemesh/
 resultados/fase_03_mobilefacenet/
 ```
 
-Los resultados crudos no se versionan. Consulte [docs/RESULTADOS_EXPERIMENTALES.md](docs/RESULTADOS_EXPERIMENTALES.md) para las métricas consolidadas.
+Los resultados con imágenes se conservan localmente. Las tablas de la fase 3 están publicadas en [docs/fase_03_mobilefacenet/tablas](docs/fase_03_mobilefacenet/tablas/README.md). Consulte [docs/RESULTADOS_EXPERIMENTALES.md](docs/RESULTADOS_EXPERIMENTALES.md) para el resumen anterior.
 
 ## Recuperar el proyecto experimental completo
 

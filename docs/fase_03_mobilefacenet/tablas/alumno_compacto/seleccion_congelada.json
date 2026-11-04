@@ -1,0 +1,28 @@
+{
+  "lado": 96,
+  "regularizacion": 0.1,
+  "archivo": "compacto8_prior_96_r0.1.onnx",
+  "bytes": 8360032,
+  "umbral": 0.2016721326426516,
+  "reduccion_pipeline_val": 0.1458227237873304,
+  "cumple_val": false,
+  "mse_entrenamiento": 1.0616889209660176,
+  "mse_prior_sin_ajuste": 3.0509580931598874,
+  "segundos_cabeza": 1.708282200001122,
+  "exactitud": 0.9620689655172414,
+  "exactitud_balanceada": 0.9620689655172414,
+  "far": 0.03793103448275862,
+  "tar": 0.9620689655172414,
+  "frr": 0.037931034482758585,
+  "tp": 558,
+  "fp": 22,
+  "fn": 22,
+  "tn": 558,
+  "precision": 0.9620689655172414,
+  "f1": 0.9620689655172414,
+  "roc_auc": 0.9913555291319858,
+  "exactitud_ic95_wilson": [
+    0.9494631739974978,
+    0.9716243691870731
+  ]
+}

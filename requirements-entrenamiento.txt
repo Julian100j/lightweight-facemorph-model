@@ -1,0 +1,7 @@
+# Complemento del entorno base del proyecto.
+# Se utilizó para construir y verificar los modelos compactos ONNX.
+onnx==1.23.2
+ml_dtypes==0.6.0
+protobuf==7.36.2
+typing_extensions==4.16.0
+onnxruntime==1.31.1

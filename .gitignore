@@ -29,6 +29,10 @@ htmlcov/
 
 # Dataset externo: se descarga localmente siguiendo datos/README.md
 datos/widerface/
+datos/lfw/
+models/mobilefacenet/*.onnx
+!models/mobilefacenet/w600k_mbf.onnx
+!models/mobilefacenet/ocho_regiones_entrenado_fp32.onnx
 
 # Videos personales o de experimentación
 datos/videos/*.mp4

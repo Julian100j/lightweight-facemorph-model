@@ -1,0 +1,21 @@
+{
+  "modelo": "ocho_regiones_entrenado_fp32.onnx",
+  "sha256": "930d9ad823d88939187a87c7b961e4e97b084e836fc072763a2ad826f3e9cd34",
+  "entrada": [
+    1,
+    3,
+    112,
+    112
+  ],
+  "color": "RGB",
+  "normalizacion": "(pixel-127.5)/127.5",
+  "mascara": "Union de cajas de ocho regiones; fondo RGB 128",
+  "salida_dimensiones": 512,
+  "comparacion": "L2 + similitud coseno",
+  "umbral_validacion": 0.21810495145477699,
+  "blazeface_confianza": 0.5,
+  "facemesh_confianza": 0.3,
+  "margen": 0.3,
+  "motor": "ONNX Runtime CPUExecutionProvider, un hilo",
+  "estado": "Candidato exploratorio entrenado FP32; pendiente validacion independiente"
+}
